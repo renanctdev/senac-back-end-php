@@ -5,7 +5,7 @@
         $fotoDesenhinho = $_FILES["imagem"];
         $descricao = $_POST["descricao"];
 
-        $caminho = "imagens/" . time() . ".jpg";
+        $caminho = "imagens/" . time() . "_" . rand(1000, 9999) . ".jpg";
 
         move_uploaded_file(
             $fotoDesenhinho["tmp_name"],

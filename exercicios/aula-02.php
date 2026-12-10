@@ -10,7 +10,7 @@
         $preco = $_POST["preco"];
         $fotoDesenhinho = $_FILES["imagem"];
 
-        $caminho = "imagens/" . time() . ".jpg";
+        $caminho = "imagens/" . time() . "_" . rand(1000, 9999) . ".jpg";
 
         move_uploaded_file(
             $fotoDesenhinho["tmp_name"],

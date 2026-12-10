@@ -1,20 +1,29 @@
 <?php
     if(isset($_POST["usuario"]) && isset($_POST["senha"])){
-        $usuario = $_POST["usuario"];
-        $senha = $_POST["senha"];
+        $usuario = trim($_POST["usuario"]);
+        $senha = trim($_POST["senha"]);
+        $logou = false;
 
-        $usuariosSalvos = file("usuarios.txt");
-        foreach ($usuariosSalvos as $usuarioSalvo) {
-            $dados = explode("|", $usuarioSalvo);
+        if(file_exists("usuarios.txt")){
+            $usuariosSalvos = file("usuarios.txt");
+            foreach ($usuariosSalvos as $usuarioSalvo) {
+                // trim tira a quebra de linha que fica no fim de cada linha do arquivo
+                $dados = explode("|", trim($usuarioSalvo));
 
-            if($dados[1] == trim($usuario) && $dados[2] == trim($senha)){
-                echo "<script>alert('Login bem-sucedido!');</script>";
-                header("Location: produto.php");
+                if(count($dados) >= 3 && $dados[1] === $usuario && $dados[2] === $senha){
+                    $logou = true;
+                    break;
+                }
             }
-            else {
-                echo "<script>alert('Usuário ou senha incorretos.');</script>";
-            }
-        }    
+        }
+
+        if($logou){
+            header("Location: produto.php");
+            exit;
+        }
+        else {
+            echo "<script>alert('Usuário ou senha incorretos.');</script>";
+        }
     }
 ?>
 

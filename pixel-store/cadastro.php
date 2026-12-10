@@ -1,8 +1,8 @@
 <?php
     if(isset($_POST["nomeU"],)){
-        $nome = $_POST["nomeU"];
-        $usuario = $_POST["usuario"];
-        $senha = $_POST["senha"];
+        $nome = trim($_POST["nomeU"]);
+        $usuario = trim($_POST["usuario"]);
+        $senha = trim($_POST["senha"]);
 
         $linha = $nome . "|" . $usuario . "|" . $senha;
 

@@ -1,47 +1,45 @@
-# Desenvolvimento Web: Back-End · Senac Uberlândia
+# Desenvolvimento Web: Back-End (Senac Uberlândia)
 
-Projetos e exercícios do curso **Desenvolvimento Web: Back-End** do Senac Uberlândia (setembro a outubro de 2026), feitos em **PHP**.
+Projetos e exercícios do curso Desenvolvimento Web: Back-End do Senac Uberlândia, de setembro a outubro de 2026. Tudo em PHP.
 
-O destaque é o **Pixel Store**. É a mesma loja que eu fiz no curso de [Front-End de Alta Performance](https://github.com/renanctdev/senac-front-end-alta-performance), só com HTML, CSS e JavaScript, e que aqui ganhou back-end: cadastro e login de usuários, catálogo carregado do servidor e cadastro de produtos com upload de imagem.
+O principal é o Pixel Store. Eu já tinha feito essa loja no curso de [Front-End](https://github.com/renanctdev/senac-front-end-alta-performance), só com HTML, CSS e JavaScript. Aqui ela ganhou back-end: cadastro e login de usuário, catálogo vindo do servidor e cadastro de produto com foto.
 
-**Tecnologias:** PHP 8 · HTML5 · CSS3 · JavaScript
+Feito com PHP 8, HTML, CSS e JavaScript.
 
 ## Pixel Store
 
 ![Pixel Store: página inicial](docs/prints/ps-index.jpg)
 
-### O que o back-end faz
+O que cada parte faz:
 
-- **Cadastro de usuário** (`cadastro.php`): grava o novo usuário em `usuarios.txt`.
-- **Login** (`login.php`): confere usuário e senha lendo `usuarios.txt` e, se estiverem certos, redireciona para a área de cadastro de produtos.
-- **Cadastro de produto** (`produto.php` e `admin.php`): recebe nome, preço, descrição e imagem, salva a imagem em `imagens/` e grava o produto em `produtos.txt`.
-- **Catálogo** (`catalogo.php`): lê `produtos.txt` e monta os cards de produto.
+- `cadastro.php` salva o usuário novo em `usuarios.txt`;
+- `login.php` confere usuário e senha nesse arquivo e, se estiver certo, manda pra tela de cadastrar produto;
+- `produto.php` e `admin.php` recebem nome, preço, descrição e foto do produto, guardam a foto em `imagens/` e o produto em `produtos.txt`;
+- `catalogo.php` lê `produtos.txt` e monta os cards da loja.
 
-Os dados ficam em arquivos `.txt`, separados por `|`. Foi assim que o curso apresentou persistência em PHP, antes de chegar em banco de dados.
+Os dados ficam em arquivo `.txt`, separados por `|`, porque foi assim que o curso ensinou a guardar dados em PHP antes de chegar em banco de dados.
 
-| Catálogo | Login | Painel de cadastro de produto |
+| Catálogo | Login | Cadastro de produto |
 |---|---|---|
-| ![Catálogo](docs/prints/ps-catalogo.jpg) | ![Login](docs/prints/ps-login.jpg) | ![Admin](docs/prints/ps-admin.jpg) |
+| ![Catálogo](docs/prints/ps-catalogo.jpg) | ![Login](docs/prints/ps-login.jpg) | ![Cadastro de produto](docs/prints/ps-admin.jpg) |
 
-### Próximos passos
+### O que eu ainda quero melhorar
 
-O que eu mudaria hoje, com o que aprendi depois do curso:
-
-- trocar os arquivos `.txt` por um banco de dados (MySQL ou PostgreSQL);
-- guardar as senhas com `password_hash()` e conferir com `password_verify()`, em vez de texto puro;
-- usar sessão (`session_start()`) para proteger as páginas de cadastro de produto;
-- validar e limitar o tipo e o tamanho das imagens enviadas.
+- trocar os `.txt` por um banco de dados (MySQL ou PostgreSQL);
+- salvar a senha com `password_hash()` e conferir com `password_verify()`, porque hoje ela fica em texto puro;
+- usar sessão (`session_start()`) pra só quem fez login conseguir cadastrar produto;
+- limitar o tipo e o tamanho das fotos que podem ser enviadas.
 
 ## Exercícios
 
-| Arquivo | Aula | Conteúdo |
+| Arquivo | Aula | O que tem |
 |---|---|---|
-| [`exercicios/aula-01.php`](exercicios/aula-01.php) | 02/09/2026 | Primeiros exercícios: formulários com `POST`, funções, `for` e `while`, calculadora |
-| [`exercicios/aula-02.php`](exercicios/aula-02.php) | aula 02 | Cadastro de produto com upload de imagem gravado em arquivo |
+| [`exercicios/aula-01.php`](exercicios/aula-01.php) | 02/09/2026 | Primeiros exercícios: formulário com `POST`, funções, `for`, `while` e uma calculadora |
+| [`exercicios/aula-02.php`](exercicios/aula-02.php) | aula 2 | Cadastro de produto com foto, salvo em arquivo |
 
 ## Como rodar
 
-Precisa do PHP instalado (8 ou mais novo).
+Precisa ter o PHP instalado (versão 8 pra cima).
 
 ```bash
 git clone https://github.com/renanctdev/senac-back-end-php.git
@@ -49,10 +47,10 @@ cd senac-back-end-php/pixel-store
 php -S localhost:8000
 ```
 
-Depois abra `http://localhost:8000` no navegador. Para os exercícios, rode o mesmo comando dentro da pasta `exercicios` e abra `http://localhost:8000/aula-01.php`.
+Aí é só abrir `http://localhost:8000` no navegador. Pros exercícios, roda o mesmo comando dentro da pasta `exercicios` e abre `http://localhost:8000/aula-01.php`.
 
-> Os usuários em `usuarios.txt` são dados de teste do curso.
+Os usuários que estão em `usuarios.txt` são só de teste.
 
 ## Sobre o curso
 
-**Desenvolvimento Web: Back-End**, Senac Minas, unidade Uberlândia, de 01/09 a 27/10/2026. Antes dele fiz [Programador Web](https://github.com/renanctdev/senac-programador-web) e [Front-End de Alta Performance](https://github.com/renanctdev/senac-front-end-alta-performance).
+Desenvolvimento Web: Back-End, Senac Minas, unidade Uberlândia, de 01/09 a 27/10/2026. Antes dele eu fiz o [Programador Web](https://github.com/renanctdev/senac-programador-web) e o [Front-End de Alta Performance](https://github.com/renanctdev/senac-front-end-alta-performance).

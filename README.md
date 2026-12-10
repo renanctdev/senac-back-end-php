@@ -30,6 +30,12 @@ Os dados ficam em arquivo `.txt`, separados por `|`, porque foi assim que o curs
 - usar sessão (`session_start()`) pra só quem fez login conseguir cadastrar produto;
 - limitar o tipo e o tamanho das fotos que podem ser enviadas.
 
+## Projeto final em grupo: sistema de clínica
+
+O trabalho final do curso foi um sistema web de clínica em PHP e MySQL, feito por um grupo de seis pessoas no repositório [projetofinalbe-collab/TarefaFinal_SistemaWebClinica](https://github.com/projetofinalbe-collab/TarefaFinal_SistemaWebClinica). Tem cadastro de pacientes, médicos, convênios e consultas, área de exames e área do paciente.
+
+A minha parte foi a busca de consultas na área do paciente (`areaDoCliente.php`) e o dump do banco de dados.
+
 ## Exercícios
 
 | Arquivo | Aula | O que tem |

@@ -1,3 +1,18 @@
+<?php
+    date_default_timezone_set("America/Sao_Paulo");
+    $mensagemEnviada = false;
+
+    if(isset($_POST["nome"], $_POST["email"], $_POST["mensagem"])){
+        $nome = trim($_POST["nome"]);
+        $email = trim($_POST["email"]);
+        $mensagem = str_replace(array("\r", "\n"), " ", trim($_POST["mensagem"]));
+
+        $linha = date("d/m/Y H:i") . "|" . $nome . "|" . $email . "|" . $mensagem;
+
+        file_put_contents("mensagens.txt", $linha . PHP_EOL, FILE_APPEND);
+        $mensagemEnviada = true;
+    }
+?>
 <!DOCTYPE html>
 <html lang="pt-BR">
 <head>
@@ -44,7 +59,7 @@
 			</section>
 			<section class="painel">
 				<h2>Envie uma mensagem</h2>
-				<form action="#" method="post">
+				<form action="atendimento.php" method="post">
 					<div class="campoForm">
 						<label for="nome">Nome</label>
 						<input id="nome" name="nome" type="text" required>
@@ -59,6 +74,7 @@
 					</div>
 					<button type="submit">Enviar mensagem</button>
 				</form>
+				<?php if($mensagemEnviada){ echo "<p id='respostaContato'>Obrigado, " . htmlspecialchars($nome) . "! Sua mensagem foi enviada.</p>"; } ?>
 			</section>
 		</div>
 	</main>

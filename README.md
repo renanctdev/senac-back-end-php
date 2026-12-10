@@ -16,6 +16,7 @@ O que cada parte faz:
 - `login.php` confere usuário e senha nesse arquivo e, se estiver certo, manda pra tela de cadastrar produto;
 - `produto.php` e `admin.php` recebem nome, preço, descrição e foto do produto, guardam a foto em `imagens/` e o produto em `produtos.txt`;
 - `catalogo.php` lê `produtos.txt` e monta os cards da loja.
+- `atendimento.php` salva as mensagens do formulário de contato em `mensagens.txt`.
 
 Os dados ficam em arquivo `.txt`, separados por `|`, porque foi assim que o curso ensinou a guardar dados em PHP antes de chegar em banco de dados.
 

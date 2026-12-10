@@ -1,26 +1,42 @@
 /* ==============================
-   1. Cores e configuracoes gerais
+   1. Cores (troque aqui para mudar o tema)
    ============================== */
 :root {
-	--azul-escuro: #110066;
-	--azul: #110066;
-	--azul-claro: #e8f5f7;
-	--laranja: #f47b20;
-	--laranja-escuro: #d85d0c;
-	--amarelo: #ffee00;
-	--branco: #ffffff;
-	--cinza-fundo: #f4f7f8;
-	--cinza-texto: #53636b;
-	--borda: #dce6e8;
-	--sombra: 0 10px 28px rgba(18, 38, 58, 0.10);
+	--fundo: #0a0f0c;
+	--superficie: #121a15;
+	--input-fundo: #0d1410;
+	--cabecalho-fundo: #070b09;
+	--cabecalho-texto: #e8f5ec;
+	--cabecalho-titulo: #4ade80;
+	--cabecalho-sub: #8fa598;
+	--nav-fundo: #070b09;
+	--nav-link: #e8f5ec;
+	--rodape-fundo: #050806;
+	--rodape-texto: #a9bcb0;
+	--rodape-linha: #1f2b24;
+	--texto: #eef7f1;
+	--texto-suave: #8fa598;
+	--borda: #22302a;
+	--destaque: #22c55e;
+	--destaque-hover: #4ade80;
+	--texto-sobre-destaque: #04120a;
+	--preco: #4ade80;
+	--hero-de: #14231a;
+	--hero-ate: #0d1410;
+	--foco: rgba(34, 197, 94, 0.25);
+	--frete-fundo: rgba(163, 230, 53, 0.15);
+	--frete-texto: #bef264;
+	--desconto-fundo: rgba(250, 204, 21, 0.15);
+	--desconto-texto: #facc15;
+	--sombra: 0 10px 28px rgba(0, 0, 0, 0.45);
 }
 
 * { box-sizing: border-box; }
 
 body {
 	margin: 0;
-	background: var(--cinza-fundo);
-	color: var(--azul-escuro);
+	background: var(--fundo);
+	color: var(--texto);
 	font-family: "Trebuchet MS", "Segoe UI", sans-serif;
 	line-height: 1.5;
 }
@@ -32,21 +48,21 @@ a { color: inherit; }
    ============================== */
 header {
 	align-items: center;
-	background: var(--azul-escuro);
-	color: var(--branco);
+	background: var(--cabecalho-fundo);
+	color: var(--cabecalho-texto);
 	display: flex;
 	justify-content: space-between;
 	padding: 24px max(5%, calc((100% - 1180px) / 2));
 }
 
 header h1, header h3 { margin: 0; }
-header h1 { color: var(--amarelo); font-size: clamp(2rem, 5vw, 3.2rem); letter-spacing: 1px; }
-header h3 { color: #c8d9df; font-size: 0.95rem; font-weight: normal; }
+header h1 { color: var(--cabecalho-titulo); font-size: clamp(2rem, 5vw, 3.2rem); letter-spacing: 1px; }
+header h3 { color: var(--cabecalho-sub); font-size: 0.95rem; font-weight: normal; }
 
 nav {
     height: 75px;
 	align-items: center;
-	background: var(--branco);
+	background: var(--nav-fundo);
 	border-bottom: 1px solid var(--borda);
 	display: flex;
 	gap: 20px;
@@ -55,24 +71,24 @@ nav {
 }
 
 .linksNav { display: flex; flex-wrap: wrap; gap: 18px; }
-.linksNav a { color: var(--azul-escuro); font-weight: bold; text-decoration: none; }
-.linksNav a:hover, .linksNav .activeLink { color: var(--laranja-escuro); }
+.linksNav a { color: var(--nav-link); font-weight: bold; text-decoration: none; }
+.linksNav a:hover, .linksNav .activeLink { color: var(--destaque); }
 nav .linksNav > a + a::before { color: var(--borda); content: "|"; margin-right: 18px; }
 
 button, input, textarea { font: inherit; }
 button {
-	background: var(--laranja);
+	background: var(--destaque);
 	border: 0;
 	border-radius: 8px;
-	color: var(--branco);
+	color: var(--texto-sobre-destaque);
 	cursor: pointer;
 	font-weight: bold;
 	padding: 11px 18px;
 	transition: background 0.2s, transform 0.2s;
 }
-button:hover { background: var(--laranja-escuro); transform: translateY(-2px); }
+button:hover { background: var(--destaque-hover); transform: translateY(-2px); }
 button a { text-decoration: none; }
-#botaoAdm { background: transparent; border: 1px solid var(--amarelo); color: var(--amarelo); }
+#botaoAdm { background: transparent; border: 1px solid var(--cabecalho-titulo); color: var(--cabecalho-titulo); }
 
 /* ==============================
    3. Conteudo e cards
@@ -81,8 +97,7 @@ main { margin: 0 auto; max-width: 1180px; padding: 38px 5% 60px; }
 
 hero {
 	align-items: center;
-	background: linear-gradient(120deg, var(--azul-claro), var(--branco));
-	border-left: 7px solid var(--laranja);
+	background: linear-gradient(120deg, var(--hero-de), var(--hero-ate));
 	border-radius: 14px;
 	display: flex;
 	justify-content: center;
@@ -94,48 +109,48 @@ hero {
 .conteinerFormResp h2 { font-size: clamp(1.5rem, 3vw, 2.3rem); margin-top: 0; }
 form { display: grid; gap: 10px; }
 form p, form h2 { margin-bottom: 0; }
-input, textarea { background: var(--branco); border: 1px solid var(--borda); border-radius: 7px; padding: 12px; width: 100%; }
-input:focus, textarea:focus { border-color: var(--azul); outline: 2px solid var(--azul-claro); }
-#respostaContato { color: var(--azul); font-weight: bold; }
+input, textarea { background: var(--input-fundo); color: var(--texto); border: 1px solid var(--borda); border-radius: 7px; padding: 12px; width: 100%; }
+input:focus, textarea:focus { border-color: var(--destaque); outline: 2px solid var(--foco); }
+#respostaContato { color: var(--destaque); font-weight: bold; }
 
 .destaquesSemana { padding-top: 36px; }
 .destaquesSemana h2, .paginaTitulo h2 { font-size: 2rem; margin: 0 0 22px; }
 .conteinerCardsDS { display: grid; gap: 22px; grid-template-columns: repeat(3, minmax(0, 1fr)); }
-.CardsDS { background: var(--branco); border: 1px solid var(--borda); border-radius: 12px; box-shadow: var(--sombra); display: flex; flex-direction: column; padding: 18px; position: relative; }
+.CardsDS { background: var(--superficie); border: 1px solid var(--borda); border-radius: 12px; box-shadow: var(--sombra); display: flex; flex-direction: column; padding: 18px; position: relative; }
 .CardsDS > img:first-child { height: 190px; object-fit: contain; width: 100%; }
 .CardsDS h3 { font-size: 1.05rem; margin: 12px 0 6px; }
-.CardsDS > p:not(.freteGratisLabel):not(.descontoLabel):not(.precoSD):not(.precoSDTextDN):not(.precoCD) { color: var(--cinza-texto); font-size: 0.9rem; }
+.CardsDS > p:not(.freteGratisLabel):not(.descontoLabel):not(.precoSD):not(.precoSDTextDN):not(.precoCD) { color: var(--texto-suave); font-size: 0.9rem; }
 .freteGratisLabel, .descontoLabel { display: inline-block; font-size: 0.78rem; font-weight: bold; margin: 8px 0 0; padding: 4px 8px; width: fit-content; }
-.freteGratisLabel { background: #e2f6e9; color: #20723c; }
-.descontoLabel { background: #fff0d4; color: #9a5100; }
+.freteGratisLabel { background: var(--frete-fundo); color: var(--frete-texto); }
+.descontoLabel { background: var(--desconto-fundo); color: var(--desconto-texto); }
 .avaliacoes { align-items: center; display: flex; gap: 3px; margin-top: auto; padding-top: 12px; }
 .avaliacoes img { height: 17px; width: 17px; }
-.avaliacoes p { color: var(--cinza-texto); font-size: 0.8rem; margin: 0 0 0 6px; }
+.avaliacoes p { color: var(--texto-suave); font-size: 0.8rem; margin: 0 0 0 6px; }
 .precoSD, .precoSDTextDN, .precoCD { margin: 3px 0; }
-.precoSD { color: var(--cinza-texto); font-size: 0.85rem; text-decoration: line-through; }
+.precoSD { color: var(--texto-suave); font-size: 0.85rem; text-decoration: line-through; }
 .precoSDTextDN { font-size: 0.8rem; }
-.precoCD { color: var(--azul); font-size: 1.45rem; font-weight: bold; }
+.precoCD { color: var(--preco); font-size: 1.45rem; font-weight: bold; }
 .CardsDS button { margin-top: 12px; width: 100%; }
 
 /* ==============================
    4. Paginas internas e formularios
    ============================== */
 .paginaTitulo { margin-bottom: 30px; }
-.paginaTitulo p { color: var(--cinza-texto); margin: 0; }
-.painel, .formularioAdmin { background: var(--branco); border: 1px solid var(--borda); border-radius: 12px; box-shadow: var(--sombra); padding: clamp(20px, 4vw, 38px); }
+.paginaTitulo p { color: var(--texto-suave); margin: 0; }
+.painel, .formularioAdmin { background: var(--superficie); border: 1px solid var(--borda); border-radius: 12px; box-shadow: var(--sombra); padding: clamp(20px, 4vw, 38px); }
 .formularioAdmin { margin: 0 auto; max-width: 720px; }
 .formularioAdmin h2, .painel h2 { margin-top: 0; }
 .campoForm { display: grid; gap: 6px; margin-bottom: 18px; }
 .campoForm label { font-weight: bold; }
 .atendimentoGrid { display: grid; gap: 22px; grid-template-columns: 1fr 1.4fr; }
-.infoAtendimento p { color: var(--cinza-texto); }
+.infoAtendimento p { color: var(--texto-suave); }
 
 /* ==============================
    5. Rodape e responsividade
    ============================== */
-footer { background: var(--azul-escuro); color: #dce8eb; padding: 28px max(5%, calc((100% - 1180px) / 2)); }
-footer hr { border: 0; border-top: 1px solid #426072; }
-footer h2 { color: var(--amarelo); }
+footer { background: var(--rodape-fundo); color: var(--rodape-texto); padding: 28px max(5%, calc((100% - 1180px) / 2)); }
+footer hr { border: 0; border-top: 1px solid var(--rodape-linha); }
+footer h2 { color: var(--cabecalho-titulo); }
 footer p { margin: 8px 0; }
 
 @media (max-width: 800px) {

@@ -33,7 +33,7 @@
     <title>Aula 02</title>
 </head>
 <body>
-    <form action="aula2.php" method="POST" enctype="multipart/form-data">
+    <form action="aula-02.php" method="POST" enctype="multipart/form-data">
         <label>Nome do Produto:</label>
         <input name="nome">
         <br>

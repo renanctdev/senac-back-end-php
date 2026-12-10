@@ -253,7 +253,7 @@
 </head>
 <body>
 	<hr><h3>Exercício 17</h3>
-    <form action="index.php" method="POST">
+    <form action="aula-01.php" method="POST">
         <label>Digite seu nome:</label>
         <input type="text" placeholder="Fulano" name="txtnome">
         <!-- Da pra fazer esse botao de enviar assim tmb: <input type="submit" value="Enviar">-->
@@ -265,7 +265,7 @@
 
 
     <hr><h3>Exercício 18</h3>
-    <form action=index.php method="POST">
+    <form action="aula-01.php" method="POST">
         <label >Numero 1:</label>
         <input type="number" name="numero1">
 
@@ -292,7 +292,7 @@
 
 
 	<hr><h3>Exercício 19</h3>
-    <form action=index.php method="POST">
+    <form action="aula-01.php" method="POST">
         <label>Digite seu nome:</label>
         <input type="text" placeholder="Pessoa1" name="nomePessoa">
 

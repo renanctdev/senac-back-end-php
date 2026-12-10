@@ -332,7 +332,6 @@
         $soma = $num1 + $num2;
         $sub = $num1 - $num2;
         $mult = $num1 * $num2;
-        $div = $num1 / $num2;
 
 
         if($op == "+"){
@@ -344,8 +343,11 @@
         elseif($op == "×"){
             echo $mult;
         }
+        elseif($num2 == 0){
+            echo "Não dá pra dividir por zero.";
+        }
         else{
-            echo $div;
+            echo $num1 / $num2;
         }
     }
 

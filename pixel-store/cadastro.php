@@ -59,7 +59,7 @@
                     <label for="senha">Senha</label>
                     <input id="senha" type="password" name="senha" required>
                 </div>
-                <button type="submit">Cadastrar produto</button>
+                <button type="submit">Cadastrar</button>
             </form>
         </section>
     </main>
